@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Step Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="form-card">
+        <div class="progress-bar" aria-label="Form progress">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="step-item active">
+            <span class="step-number">1</span>
+            <span class="step-label">Account</span>
+          </div>
+          <div class="step-item">
+            <span class="step-number">2</span>
+            <span class="step-label">Profile</span>
+          </div>
+          <div class="step-item">
+            <span class="step-number">3</span>
+            <span class="step-label">Plan</span>
+          </div>
+          <div class="step-item">
+            <span class="step-number">4</span>
+            <span class="step-label">Review</span>
+          </div>
+        </div>
+
+        <form id="multiStepForm" novalidate>
+          <section class="step-panel active" data-step="1">
+            <h2>Create your account</h2>
+            <p>Start with your basic details.</p>
+            <div class="field-group">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" required placeholder="Jane Doe" />
+            </div>
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required placeholder="jane@example.com" />
+            </div>
+            <div class="field-group">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" required placeholder="At least 6 characters" />
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="2">
+            <h2>Tell us about yourself</h2>
+            <p>Share a little more so we can personalize your experience.</p>
+            <div class="field-group">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" required placeholder="(555) 123-4567" />
+            </div>
+            <div class="field-group">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" required placeholder="New York" />
+            </div>
+            <div class="field-group">
+              <label for="bio">Bio</label>
+              <textarea id="bio" name="bio" rows="4" required placeholder="Tell us about your goals..."></textarea>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="3">
+            <h2>Choose your plan</h2>
+            <p>Select the option that fits your needs.</p>
+            <div class="plan-options">
+              <label class="option-card">
+                <input type="radio" name="plan" value="Starter" checked />
+                <span>
+                  <strong>Starter</strong>
+                  <small>$19/month</small>
+                </span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="plan" value="Pro" />
+                <span>
+                  <strong>Pro</strong>
+                  <small>$49/month</small>
+                </span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="plan" value="Enterprise" />
+                <span>
+                  <strong>Enterprise</strong>
+                  <small>Custom pricing</small>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="4">
+            <h2>Review your details</h2>
+            <p>Confirm everything before you submit.</p>
+            <div id="summaryBox" class="summary-box"></div>
+          </section>
+
+          <div class="actions">
+            <button type="button" id="prevBtn" class="btn secondary">Back</button>
+            <button type="button" id="nextBtn" class="btn primary">Next</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
